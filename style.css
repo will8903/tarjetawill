@@ -1,0 +1,220 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    animation: cardEntrance 0.8s ease-out;
+}
+
+
+.card {
+    /* Ruta de tu imagen de fondo */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('imagenes/imagen3.jpeg');
+    
+    /* Ajustes para que la imagen cubra todo el div */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    /* Mantener el efecto de bordes y redondeado */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px 30px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    color: rgb(238, 223, 12);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    overflow: hidden; /* Asegura que la imagen no se salga de las esquinas redondeadas */
+    position: relative;
+    transition: transform 0.1s ease-out, box-shadow 0.3s ease; /* Transición suave */
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+/* Efecto de Brillo que sigue al mouse */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        600px circle at var(--mouse-x) var(--mouse-y), 
+        rgba(13, 212, 7, 0.15), 
+        transparent 40%
+    );
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* Animación de entrada suave para toda la tarjeta */
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+
+.profile-img img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 3px solid #0dd407;
+    margin-bottom: 20px;
+    
+    /* ESTO ES LO QUE DEBES CAMBIAR: */
+    object-fit: cover; /* Mantiene la proporción de la imagen */
+    object-position: center 20%; /* Baja la imagen para mostrar más la parte superior (cabeza) */
+    box-shadow: 0 0 20px rgba(13, 212, 7, 0.3);
+    transition: transform 0.5s ease;
+}
+
+.card:hover .profile-img img {
+    transform: translateZ(50px); /* La foto "sale" de la tarjeta */
+    border-color: #b40872;
+}
+
+h1 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+    color: #4ecca3;
+    text-shadow: 0 0 10px rgba(78, 204, 163, 0.3);
+    transition: all 0.3s ease;
+}
+
+.card:hover h1 {
+    letter-spacing: 1px;
+    color: #0dd407;
+}
+
+h2 { font-size: 1.1rem; font-weight: 300; margin-bottom: 20px; opacity: 0.8; }
+p { font-size: 0.9rem; margin-bottom: 25px; line-height: 1.5; }
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.skills span {
+    background: rgba(3, 228, 153, 0.2);
+    color: #4ecca3;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.social-links a {
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.social-links a:hover { color: #854ecc; }
+
+.btn-contact {
+    background: #4ecca3;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    color: #1a1a2e;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-contact:hover { background: #45b291; }
+
+.hidden { display: none; }
+
+/* Contenedor principal de los botones de contacto */
+.contact-info {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Espacio entre el correo y github */
+}
+
+/* Estilo para ambos items (botón y enlace) */
+.contact-item {
+    font-size: 0.9rem;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    
+    /* QUITAMOS EL FONDO BLANCO: Usamos un azul oscuro transparente */
+    background: rgba(16, 4, 129, 0.6); 
+    
+    /* CAMBIO DE COLOR DE LETRAS: Verde esmeralda (puedes cambiarlo) */
+    color: #4ecca3 !important; 
+    
+    /* QUITAMOS LA LÍNEA DE ABAJO */
+    text-decoration: none !important;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    outline: none;
+}
+
+/* Efecto al pasar el mouse */
+.contact-item:hover {
+    background: rgba(78, 204, 163, 0.2);
+    border-color: #4ecca3;
+    transform: scale(1.02);
+}
+
+/* Ajuste específico para el icono */
+.contact-item i {
+    margin-right: 10px;
+    font-style: normal;
+}
+
+.footer {
+    color: #0dd407;
+    margin-top: 15px; /* Aumenté un poco el margen para que no esté tan pegado */
+    text-align: center;
+}
+
+.footer p {
+    font-size: 1rem; /* Esto hace la letra un poco más grande que el estándar */
+    font-weight: 500;   /* Le da un poco más de cuerpo a la letra */
+    letter-spacing: 0.5px; /* Mejora la legibilidad */
+    text-transform: capitalize; /* Opcional: pone la primera letra en mayúscula */
+}
